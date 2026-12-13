@@ -106,7 +106,6 @@ class Progress:
         self._drawn = 0            # lines of panel currently on screen
         self._last_draw = 0.0
 
-    # -- input --
     def feed(self, line):
         m = PROGRESS.match(line)
         if m:
@@ -133,7 +132,6 @@ class Progress:
             self.speed = inst if self.speed == 0 else 0.7 * self.speed + 0.3 * inst
             self._mark = (now, done)
 
-    # -- output --
     @property
     def frac(self):
         return min(self.done / self.total, 1.0) if self.total else 0.0

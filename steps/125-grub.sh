@@ -19,7 +19,7 @@ _grub_watch() {
 }
 
 step_grub() {
-    command -v update-grub >/dev/null 2>&1 \
+    PATH="$PATH:/usr/sbin:/sbin" command -v update-grub >/dev/null 2>&1 \
         || {
             warn "no GRUB on this machine, skipping its theme"
             stamp_skip

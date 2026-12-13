@@ -13,7 +13,8 @@ step_desktop() {
         fontconfig unzip curl git jq socat gnupg ca-certificates \
         imagemagick img2pdf tesseract-ocr zbar-tools \
         fastfetch cava \
-        accountsservice qt6ct mesa-utils \
+        accountsservice qt6ct mesa-utils libglib2.0-bin \
+        pipewire pipewire-pulse pipewire-alsa wireplumber libspa-0.2-bluetooth \
         network-manager network-manager-gnome \
         network-manager-openconnect network-manager-openconnect-gnome gp-saml-gui \
         blueman bluez \

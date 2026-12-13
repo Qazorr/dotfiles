@@ -23,3 +23,6 @@ INSTALL_DISK_ERASE=""
 INSTALL_PROFILE="full"
 # Opt-in steps on top of the profile, e.g. "nvidia".
 INSTALL_STEPS=""
+# "yes": the first boot asks for the two above, preselected; it goes ahead on
+# its own after 5 minutes. "no": unattended.
+INSTALL_MENU="yes"

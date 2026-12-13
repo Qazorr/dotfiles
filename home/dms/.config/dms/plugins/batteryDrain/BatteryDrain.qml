@@ -3,8 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 
-// BatteryBody is the stock Battery widget that turns amber while running on battery.
-// It replaces the stock widget in the bar, so it opens the stock battery popout itself.
+// Replaces the stock widget in the bar, so it opens the stock battery popout itself.
 PluginComponent {
     id: root
 

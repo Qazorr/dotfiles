@@ -4,7 +4,6 @@ DGOP_VERSION=v2.1.1
 DSEARCH_VERSION=v2.1.1
 MATUGEN_VERSION=v4.2.0
 
-# Outside ~/.local/bin, which is a stow symlink into this repo.
 DMS_BIN="$HOME/.local/share/dms/bin"
 # The stock UI with dms-shell/ laid over it; autostart.lua runs `dms run -c` on it.
 DMS_SHELL="$HOME/.local/share/dms/shell"
@@ -22,7 +21,6 @@ check_media_body() {
         || warn "mediaGlow/MediaBody.qml is a copy of another DMS version; re-copy the stock Media.qml and reapply its changes"
 }
 
-# Changes whenever the pinned version or any overlay file does.
 shell_stamp() {
     {
         echo "$DMS_VERSION"

@@ -18,13 +18,13 @@ set -euo pipefail
 # Without options, settings come from a .watchrun file in the current directory,
 # one "key value" per line (keys as above, long form, plus "run"):
 #
-#   watch    apps/WrenchLogger/src
-#   watch    libs/NetworkTools
+#   watch    apps/server/src
+#   watch    libs/common
 #   exts     cpp,h,hpp,cmake,yaml,txt
 #   prelude  source setup.bash
-#   build    build -t WrenchLogger
+#   build    build -t server
 #   sudo
-#   run      ./build/bin/WrenchLogger/WrenchLogger -c apps/WrenchLogger/cfg/ambarella.yaml
+#   run      ./build/bin/server/server -c apps/server/cfg/dev.yaml
 #
 # Options on the command line are added to the file's. Needs inotifywait (inotify-tools).
 

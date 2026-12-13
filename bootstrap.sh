@@ -191,6 +191,7 @@ re-run skips it. Editing a step's file in steps/ un-remembers it.
   --force, -f        run everything selected, done or not
 
   --list, -l         show every step, grouped, with install and run status
+  --opt-in           print the opt-in steps, one "name<TAB>description" per line
   --dry-run, -n      print the plan and stop
   --keep-going, -k   don't abort on the first failing step
   --yes, -y          never prompt
@@ -282,6 +283,12 @@ main() {
         case "$1" in
         --list | -l)
             list_steps
+            exit 0
+            ;;
+        --opt-in)
+            for s in "${STEPS[@]}"; do
+                step_is_optional "$s" && printf '%s\t%s\n' "$s" "${STEP_DESC[$s]%% (opt-in*}"
+            done
             exit 0
             ;;
         --help | -h)

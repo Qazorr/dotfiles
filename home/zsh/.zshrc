@@ -14,8 +14,6 @@ plugins=(git sudo colored-man-pages docker fzf extract command-not-found
 
 alias ls='ls --color=auto'
 alias ll='ls -lah'
-# VS Code needs the flag to run natively on Wayland instead of XWayland.
-alias code='code --ozone-platform=wayland --enable-features=WaylandWindowDecorations'
 
 # Transfers started from a terminal get rsync_progress's panel. Skipped when the
 # output is wanted as rsync prints it: dry runs, itemized lists, --stats, your

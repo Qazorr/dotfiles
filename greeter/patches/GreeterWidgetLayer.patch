@@ -1,6 +1,6 @@
 --- a/Modules/Greetd/GreeterWidgetLayer.qml
 +++ b/Modules/Greetd/GreeterWidgetLayer.qml
-@@ -36,20 +36,10 @@
+@@ -36,20 +36,10 @@ FocusScope {
          return null;
      }
  
@@ -22,7 +22,7 @@
      }
  
      function positionFrom(all, instanceId) {
-@@ -72,7 +62,6 @@
+@@ -72,7 +62,6 @@ FocusScope {
      // Same stock layout as the DMS lock screen.
      function stockRect(widgetType, item) {
          const centerX = (width - item.width) / 2;
@@ -30,7 +30,7 @@
          switch (widgetType) {
          case "desktopClock":
              {
-@@ -81,17 +70,14 @@
+@@ -81,22 +70,24 @@ FocusScope {
                      return published;
                  return {
                      x: Math.max(0, centerX),
@@ -39,17 +39,28 @@
                  };
              }
          case "lockDate":
--            {
--                const attached = item === dateForClock(clock);
--                return {
--                    x: attached ? (clock.x + clock.width / 2 > width / 2 ? clock.x + clock.width - item.width : clock.x) : edgeInset,
--                    y: attached ? Math.max(0, clock.y - Theme.spacingS - item.height) : edgeInset
--                };
--            }
 +            return {
 +                x: edgeInset,
 +                y: edgeInset
 +            };
-         case "lockAuth":
++        case "lockAuth":
+             {
+-                const attached = item === dateForClock(clock);
++                // Centered, unless a tall clock reaches down into it on a short screen.
++                const clock = itemOfType("desktopClock");
++                const below = clock ? clock.y + clock.height + Theme.spacingL : 0;
+                 return {
+-                    x: attached ? (clock.x + clock.width / 2 > width / 2 ? clock.x + clock.width - item.width : clock.x) : edgeInset,
+-                    y: attached ? Math.max(0, clock.y - Theme.spacingS - item.height) : edgeInset
++                    x: centerX,
++                    y: Math.min(Math.max(height / 2 - item.height / 2, below), height - edgeInset - item.height)
+                 };
+             }
+-        case "lockAuth":
+-            return {
+-                x: centerX,
+-                y: height / 2 - item.height / 2
+-            };
+         case "lockStatus":
              return {
-                 x: centerX,
+                 x: width - Theme.spacingXL - item.width,

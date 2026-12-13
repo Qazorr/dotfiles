@@ -9,6 +9,11 @@
   "galaxyBuds": {
     "enabled": true
   },
+  "peripheralBattery": {
+    "enabled": true,
+    "threshold": 20,
+    "alwaysShow": true
+  },
   "mediaGlow": {
     "enabled": true
   },
@@ -46,5 +51,9 @@
     "antigravityEnabled": false,
     "claudeEnabled": true,
     "displayMode": "used"
+  },
+  "krkCommute": {
+    "enabled": true,
+    "route": "to-home"
   }
 }

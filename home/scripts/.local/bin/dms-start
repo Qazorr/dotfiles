@@ -11,4 +11,14 @@ else
     notify-send -a dms-start "DMS UI overlay skipped" \
         "The patched UI doesn't match the installed DMS; run ./bootstrap.sh dms"
 fi
+# A fresh install has no wallpaper yet, and DMS shows its stock backdrop.
+(
+    for _ in $(seq 60); do
+        "$dms" ipc show 2>/dev/null | grep -qx "target wallpaper" && break
+        sleep 1
+    done
+    [ -n "$("$dms" ipc call wallpaper get 2>/dev/null)" ] \
+        || "$dms" ipc call wallpaper set "$HOME/.local/share/wallpapers/default.png" >/dev/null
+) &
+
 exec "$dms" run "$@"

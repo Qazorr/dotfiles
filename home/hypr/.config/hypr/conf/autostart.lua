@@ -2,8 +2,6 @@ hl.on("hyprland.start", function()
 	-- Absolute path: this doesn't source ~/.zshrc.
 	hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/dms-start")
 
-	hl.exec_cmd("monitor-profile --watch")
-
 	-- Applies ~/.config/hypr/screenshare.conf while anything is capturing, and
 	-- is what lets `screenshare status` answer at all.
 	hl.exec_cmd("screenshare watch")

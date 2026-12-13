@@ -6,9 +6,7 @@ import qs.DCommon.Widgets
 import qs.Services
 import qs.Modules.Plugins
 
-// MediaBody is the stock Media widget with two fixes: it collapses to its controls
-// while paused, and keeps the cover when consecutive tracks share one. This runs a
-// segment of light around its edge while a player is playing.
+// Runs a segment of light around MediaBody's edge while a player is playing.
 PluginComponent {
     id: root
 

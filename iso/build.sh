@@ -46,7 +46,7 @@ base_iso() {
     read -r sum name < <(grep -E ' debian-[0-9.]+-amd64-netinst\.iso$' <<<"$sums") \
         || die "no netinst image listed in $CDIMAGE/SHA256SUMS"
     mkdir -p "$HERE/cache"
-    if ! echo "$sum  $HERE/cache/$name" | sha256sum -c --quiet - 2>/dev/null; then
+    if ! echo "$sum  $HERE/cache/$name" | sha256sum -c --quiet - >/dev/null 2>&1; then
         log "Downloading $name" >&2
         curl -fL --retry 3 -o "$HERE/cache/$name" "$CDIMAGE/$name" >&2
         echo "$sum  $HERE/cache/$name" | sha256sum -c --quiet - >&2 \
@@ -55,7 +55,6 @@ base_iso() {
     printf '%s' "$HERE/cache/$name"
 }
 
-# iso/preseed.cfg, plus whichever optional answers iso/config fills in.
 preseed() {
     render "$HERE/preseed.cfg" LOCALE="$INSTALL_LOCALE" KEYMAP="$INSTALL_KEYMAP" \
         TIMEZONE="$INSTALL_TIMEZONE"
@@ -98,6 +97,7 @@ cp "$HERE/late.sh" "$HERE/firstboot.sh" "$HERE/dotfiles-firstboot.service" "$WOR
     printf 'GIT_EMAIL=%q\n' "$GIT_EMAIL"
     printf 'PROFILE=%q\n' "$INSTALL_PROFILE"
     printf 'STEPS=%q\n' "$INSTALL_STEPS"
+    printf 'MENU=%q\n' "${INSTALL_MENU:-no}"
 } >"$WORK/dotfiles/firstboot.conf"
 
 render "$HERE/grub.cfg" BOOT_ARGS="$BOOT_ARGS" >"$WORK/grub.cfg"

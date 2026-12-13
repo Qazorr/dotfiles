@@ -8,5 +8,12 @@ step_backports() {
         echo "deb http://deb.debian.org/debian trixie-backports main" \
             | sudo tee /etc/apt/sources.list.d/trixie-backports.list >/dev/null
     fi
+    # Backports mesa pulls in backports libelf/libdw; the rest of elfutils
+    # (libdebuginfod via gdb, libelf-dev) must come from the same version.
+    sudo tee /etc/apt/preferences.d/elfutils-from-backports >/dev/null <<'EOF'
+Package: src:elfutils
+Pin: release n=trixie-backports
+Pin-Priority: 500
+EOF
     apt_update
 }

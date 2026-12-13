@@ -29,7 +29,7 @@
   "firstDayOfWeek": -1,
   "showWeekNumber": true,
   "calendarBackend": "auto",
-  "clockFormat": "auto",
+  "clockFormat": "24h",
   "showSeconds": true,
   "padHours12Hour": true,
   "useFahrenheit": false,
@@ -428,7 +428,7 @@
   "screenPreferences": {},
   "showOnLastDisplay": {},
   "displayProfiles": {},
-  "displayProfileAutoSelect": false,
+  "displayProfileAutoSelect": true,
   "displayShowDisconnected": false,
   "displaySnapToEdge": true,
   "connectedFrameBarStyleBackups": {},
@@ -517,6 +517,10 @@
         },
         "weather",
         {
+          "id": "krkCommute",
+          "enabled": true
+        },
+        {
           "id": "privacyIndicator",
           "enabled": true
         }
@@ -532,6 +536,10 @@
         },
         {
           "id": "galaxyBuds",
+          "enabled": true
+        },
+        {
+          "id": "peripheralBattery",
           "enabled": true
         },
         {
@@ -728,6 +736,10 @@
         },
         {
           "id": "galaxyBuds",
+          "enabled": true
+        },
+        {
+          "id": "peripheralBattery",
           "enabled": true
         },
         {
@@ -1163,5 +1175,6 @@
   "terminalPalette": "medium",
   "matugenSmartMode": false,
   "focusRingWidth": 1.5,
-  "scrollbarsEnabled": true
+  "scrollbarsEnabled": true,
+  "batteryCriticalAnimation": true
 }

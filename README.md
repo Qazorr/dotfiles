@@ -16,9 +16,9 @@ iso/build.sh
 sudo dd if=iso/out/dotfiles-trixie-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-Boot the stick and answer what it asks. It installs Debian, reboots, sets up
-the desktop on the console (15-20 minutes, needs network) and reboots into
-the login screen. Pick **Hyprland** there, not "Hyprland (uwsm-managed)".
+Boot the stick and answer what it asks. It installs Debian, reboots, asks for
+the profile and opt-in steps, sets up the desktop on the console (15-20
+minutes, needs network) and reboots into the login screen. Pick **Hyprland** there, not "Hyprland (uwsm-managed)".
 
 [iso/config](iso/config) holds the installer's answers; anything left empty
 is asked on screen. Machine-specific ones go in an untracked
@@ -71,7 +71,7 @@ Pushing over https needs `gh auth login && gh auth setup-git` once.
 | `SUPER+1-0` | Workspace — `SHIFT` moves the window there |
 | `SUPER+SHIFT+S` | Screenshot a region |
 | `SUPER+W` / `SUPER+T` | Wallpaper / theme |
-| `SUPER+M` / `SUPER+SHIFT+M` | Media dashboard / monitor layout editor |
+| `SUPER+M` / `SUPER+SHIFT+M` | Media dashboard / displays |
 | `SUPER+ALT+I` | Install packages |
 
 ## Extending
@@ -84,7 +84,6 @@ Pushing over https needs `gh auth login && gh auth setup-git` once.
   restores everything pinned there.
 - **An install step:** one file in `steps/`, named `<NNN>-<name>.sh`, with a
   `register_step` line and a `step_<name>` function. Copy a neighbour.
-  Nothing may install into `~/.local/bin`: it is a symlink into this repo.
 
 ## Notes
 
@@ -94,8 +93,8 @@ Pushing over https needs `gh auth login && gh auth setup-git` once.
   On hybrid laptops `prime-run <app>` uses the NVIDIA card.
 - **Also opt-in:** `work` (tshark, tcpreplay, sshpass, Remmina, FileZilla),
   `solaar`, `tailscale`, `imhex` and `walls`.
-- **Monitors:** arrange them with `SUPER+SHIFT+M` and save a profile. It
-  applies whenever those monitors are connected.
+- **Monitors:** arrange them in DMS Displays (`SUPER+SHIFT+M`) and save a
+  profile per desk; DMS switches to it whenever those monitors are connected.
 - **Screen sharing:** `~/.config/hypr/screenshare.conf` holds Hyprland
   options applied while something is capturing.
 - **Home or office:** `netloc add office` names the network you are on, by

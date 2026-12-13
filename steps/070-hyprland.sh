@@ -8,5 +8,6 @@ step_hyprland() {
     apt_install_backports \
         hyprland \
         hyprland-guiutils \
-        xdg-desktop-portal-hyprland
+        xdg-desktop-portal-hyprland \
+        xdg-desktop-portal-gtk
 }

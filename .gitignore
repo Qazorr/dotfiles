@@ -10,19 +10,18 @@ iso/config.local
 # Written on first run by the app itself.
 home/cava/.config/cava/shaders/
 
-# matugen regenerates these on every theme change, and the config dirs are
-# stow symlinks into this repo, so the writes land here. Scoped to the
-# generated files only: binds-user.lua and windowrules.lua next to colors.lua
-# ARE ours.
+# DMS and matugen write these from their settings and the theme, per machine,
+# and the config dirs are stow symlinks into this repo, so the writes land
+# here. Scoped to the generated files only: binds-user.lua and windowrules.lua
+# next to colors.lua ARE ours.
 home/hypr/.config/hypr/dms/background.lua
 home/hypr/.config/hypr/dms/colors.lua
+home/hypr/.config/hypr/dms/cursor.lua
 home/hypr/.config/hypr/dms/input.lua
 home/hypr/.config/hypr/dms/layout.lua
+home/hypr/.config/hypr/dms/outputs.lua
 home/kitty/.config/kitty/dank-*.conf
-
-# Claude Code's self-updater rewrites this symlink to point at the version it
-# just installed, and ~/.local/bin is a stow symlink into this repo.
-home/scripts/.local/bin/claude
+home/vesktop/.config/vesktop/themes/dank-discord.css
 
 # Machine-local Hyprland config: the NVIDIA env block and anything else
 # specific to one box. Created by step_stow, written by step_nvidia.
@@ -35,13 +34,6 @@ home/wallpaper/.local/share/wallpapers/walls/
 
 # Symlink farm over walls/ built by the walls step.
 home/wallpaper/.local/share/wallpapers/all/
-
-# uv tool installs (animation step) link their executables into ~/.local/bin,
-# which is a stow symlink into this repo.
-home/scripts/.local/bin/manim
-home/scripts/.local/bin/manimce
-home/scripts/.local/bin/manim-slides
-home/scripts/.local/bin/marimo
 
 # matugen writes the per-site CSS into the extension dir, which is a stow
 # symlink into this repo.

@@ -45,8 +45,6 @@ fun progress_callback(duration, progress)
 }
 Plymouth.SetBootProgressFunction(progress_callback);
 
-# ---- bottom right: which machine, and what it's doing ----
-
 mode = Plymouth.GetMode();
 if (mode == "shutdown")
     what = "shutting down";
@@ -64,8 +62,6 @@ fun corner_right(text, line, r, g, b)
 }
 info.host = corner_right("@HOST@", 1, @FG_RGB@);
 info.os = corner_right("@OS@  ·  " + what, 0, @MUTED_RGB@);
-
-# ---- bottom left: log, newest at the bottom ----
 
 tick = 0;
 fun refresh_callback()
@@ -165,8 +161,6 @@ fun message_callback(text)
     add_line(text);
 }
 Plymouth.SetMessageFunction(message_callback);
-
-# ---- password / question prompts (encrypted disks) ----
 
 prompt.label = Sprite();
 prompt.entry = Sprite();

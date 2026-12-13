@@ -46,7 +46,6 @@ PluginComponent {
 
     readonly property real period: 12
 
-    // Replaces a workspace's line with a flowing sine wave while it is playing sound.
     Component {
         id: waveComponent
 
