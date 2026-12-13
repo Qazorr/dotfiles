@@ -1,0 +1,14 @@
+{
+    "id": "peripheralBattery",
+    "name": "Peripheral Battery",
+    "description": "Battery of mice, keyboards and other devices UPower knows about, shown in the bar when one runs low",
+    "version": "1.0.0",
+    "author": "kacper",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./PeripheralBattery.qml",
+    "settings": "./PeripheralBatterySettings.qml",
+    "icon": "battery_5_bar",
+    "requires_dms": ">=2.0.0",
+    "permissions": ["settings_read", "settings_write"]
+}
