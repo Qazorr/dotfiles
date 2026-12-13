@@ -7,8 +7,9 @@
       "commit": "7a964dad725964550734e43dbbcf88c72829d847"
     },
     "quickCapture": {
-      "repo": "https://github.com/hthienloc/dms-quick-capture",
-      "commit": "68dceed2c85987de1aab123c2af80cc7fa7df156"
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "quickCapture",
+      "commit": "997bb1f116021938660956f3729dac756174295e"
     },
     "wallpaperCarousel": {
       "repo": "https://github.com/motor-dev/wallpaperCarousel",

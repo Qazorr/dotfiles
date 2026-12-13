@@ -10,8 +10,8 @@ Done. Next:
 - Reboot. Group changes and zsh as login shell need a new session.
 - At the greeter pick "Hyprland", not "Hyprland (uwsm-managed)".
   Ctrl+Alt+F2 gives a console if it fails.
-- SUPER+SHIFT+M: arrange monitors in DMS Displays and save a profile for
-  each desk. DMS switches to it whenever those monitors are connected.
+- SUPER+SHIFT+M: arrange monitors in DMS Displays and keep the changes. DMS
+  remembers the layout per set of monitors and reapplies it when they connect.
 - WhatsApp and Teams colours: in Brave open brave://extensions, turn on
   Developer mode, Load unpacked, pick ~/.local/share/pwa-theme (once per profile).
 - Keep the repo current:  dotfiles status, dotfiles sync, dotfiles update

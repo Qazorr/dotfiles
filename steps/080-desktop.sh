@@ -11,7 +11,7 @@ step_desktop() {
         grim slurp wl-clipboard \
         playerctl brightnessctl libnotify-bin \
         fontconfig unzip curl git jq socat gnupg ca-certificates \
-        imagemagick img2pdf tesseract-ocr zbar-tools \
+        imagemagick img2pdf tesseract-ocr zbar-tools ffmpeg wf-recorder \
         fastfetch cava \
         accountsservice qt6ct mesa-utils libglib2.0-bin \
         pipewire pipewire-pulse pipewire-alsa wireplumber libspa-0.2-bluetooth \

@@ -93,8 +93,9 @@ Pushing over https needs `gh auth login && gh auth setup-git` once.
   On hybrid laptops `prime-run <app>` uses the NVIDIA card.
 - **Also opt-in:** `work` (tshark, tcpreplay, sshpass, Remmina, FileZilla),
   `solaar`, `tailscale`, `imhex` and `walls`.
-- **Monitors:** arrange them in DMS Displays (`SUPER+SHIFT+M`) and save a
-  profile per desk; DMS switches to it whenever those monitors are connected.
+- **Monitors:** arrange them in DMS Displays (`SUPER+SHIFT+M`) and keep the
+  changes; DMS remembers the layout per set of monitors and reapplies it
+  whenever they are connected.
 - **Screen sharing:** `~/.config/hypr/screenshare.conf` holds Hyprland
   options applied while something is capturing.
 - **Home or office:** `netloc add office` names the network you are on, by
