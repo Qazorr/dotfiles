@@ -428,7 +428,7 @@
   "screenPreferences": {},
   "showOnLastDisplay": {},
   "displayProfiles": {},
-  "displayProfileAutoSelect": true,
+  "displayProfileAutoSelect": false,
   "displayShowDisconnected": false,
   "displaySnapToEdge": true,
   "connectedFrameBarStyleBackups": {},

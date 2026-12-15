@@ -20,6 +20,9 @@ home/hypr/.config/hypr/dms/cursor.lua
 home/hypr/.config/hypr/dms/input.lua
 home/hypr/.config/hypr/dms/layout.lua
 home/hypr/.config/hypr/dms/outputs.lua
+# hyprmoncfg writes the active profile's monitor rules here.
+home/hypr/.config/hypr/hyprmoncfg-monitors.lua
+home/hypr/.config/hypr/hyprmoncfg-monitors.conf
 home/kitty/.config/kitty/dank-*.conf
 home/vesktop/.config/vesktop/themes/dank-discord.css
 

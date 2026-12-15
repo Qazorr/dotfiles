@@ -1,0 +1,10 @@
+# Started by conf/autostart.lua with each Hyprland session (steps/212-hyprmoncfg.sh).
+[Unit]
+Description=Hyprland monitor profile daemon (hyprmoncfgd)
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/hyprmoncfgd
+Restart=on-failure
+RestartSec=2

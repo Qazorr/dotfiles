@@ -110,6 +110,24 @@ _login_secure_vt() {
     sudo systemctl daemon-reload
 }
 
+# With the lid closed at power-on, nvidia-drm can spend ~15s more probing the
+# monitors behind a dock, and a greeter that starts before /dev/dri/card0
+# exists has no GPU to start on: the screens stay black until the lid opens.
+# udevadm gives up after 60s, and the leading - lets greetd start regardless.
+_login_wait_for_gpu() {
+    local dropin=/etc/systemd/system/greetd.service.d/wait-gpu.conf
+    local want
+    want="$(printf '%s\n' \
+        '# Written by dotfiles steps/120-login.sh: wait for the GPU before the greeter.' \
+        '[Service]' \
+        'ExecStartPre=-/usr/bin/udevadm wait --settle --timeout=60 /dev/dri/card0')"
+    [ "$(cat "$dropin" 2>/dev/null)" = "$want" ] && return 0
+    log "Making greetd wait for the GPU's display device"
+    sudo mkdir -p "${dropin%/*}"
+    printf '%s\n' "$want" | sudo tee "$dropin" >/dev/null
+    sudo systemctl daemon-reload
+}
+
 _login_dms() {
     log "Installing greetd + dux-greeter"
     if ! apt_install dux-greeter; then
@@ -161,6 +179,7 @@ step_login() {
 
     _login_prune_sessions
     _login_secure_vt
+    _login_wait_for_gpu
     sudo systemctl set-default graphical.target >/dev/null
     sudo systemctl enable greetd.service >/dev/null
 

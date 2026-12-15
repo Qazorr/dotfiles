@@ -35,7 +35,7 @@ hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("dms ipc call processlist toggle"),
 hl.bind("SUPER + CTRL + ALT + B", hl.dsp.exec_cmd("dms ipc call bar toggle"), { description = "Toggle bar" })
 hl.bind("SUPER + I", hl.dsp.exec_cmd("dms ipc call inhibit toggle"), { description = "Toggle idle inhibit" })
 hl.bind("SUPER + M", hl.dsp.exec_cmd("dms ipc call dash toggle media"), { description = "Media dashboard" })
-hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("dms ipc call settings focusOrToggleWith displays"), { description = "Displays and monitor profiles" })
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("exec kitty --class hyprmoncfg -e hyprmoncfg", { float = true, size = "monitor_w*0.7 monitor_h*0.75", center = true }), { description = "Monitor layout and profiles (hyprmoncfg)" })
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("exec kitty --class cava -e cava", { float = true, size = "640 360", center = true }), { description = "Audio visualizer (cava)" })
 hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd("exec nm-connection-editor", { float = true, center = true }), { description = "Network manager" })
 hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("exec blueman-manager", { float = true, center = true }), { description = "Bluetooth manager" })
@@ -147,8 +147,5 @@ hl.bind("XF86Sleep", hl.dsp.exec_cmd("systemctl suspend"), { locked = true, desc
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Next track" })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Previous track" })
 
--- Lid closed: laptop panel off. Opened: the reload brings back the active DMS display profile.
-hl.bind("switch:on:Lid Switch", function()
-	hl.monitor({ output = "eDP-1", disabled = true })
-end, { locked = true, description = "Lid closed: laptop panel off" })
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl reload"), { locked = true, description = "Lid opened: laptop panel on" })
+-- No lid binds: hyprmoncfgd turns the laptop panel off while the lid is closed
+-- and an external display is lit, and back on when it opens.

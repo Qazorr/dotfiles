@@ -7,7 +7,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 local home = "@HOME@"
 for _, f in ipairs({
 	"/.config/hypr/conf/input.lua",
-	"/.config/hypr/dms/outputs.lua",
+	"/.config/hypr/hyprmoncfg-monitors.lua",
 	"/.config/hypr/dms/input.lua",
 	"/.config/hypr/dms/cursor.lua",
 }) do

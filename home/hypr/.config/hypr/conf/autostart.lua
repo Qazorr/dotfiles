@@ -6,6 +6,11 @@ hl.on("hyprland.start", function()
 	-- is what lets `screenshare status` answer at all.
 	hl.exec_cmd("screenshare watch")
 
+	-- hyprmoncfgd applies the monitor profile that matches what's plugged in,
+	-- and follows hotplug and the lid. Restarted, not just started, so it
+	-- talks to this Hyprland instance and not one from an earlier login.
+	hl.exec_cmd("systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart hyprmoncfgd")
+
 	-- GalaxyBudsClient behind the bus filter that keeps its D-Bus service (and
 	-- the DMS galaxyBuds plugin) alive; exits quietly when it isn't installed.
 	hl.exec_cmd("galaxybuds /StartMinimized")
