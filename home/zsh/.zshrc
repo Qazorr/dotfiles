@@ -30,7 +30,7 @@ rsync() {
 	done
 	if [[ -t 1 && $skip == 0 ]] && (( $+commands[rsync_progress] )); then
 		setopt local_options pipefail
-		command rsync --info=progress2,name1 "$@" | rsync_progress
+		{ command rsync --info=progress2,name1 "$@"; local rc=$?; print "\0rsync-exit=$rc"; return $rc } | rsync_progress
 	else
 		command rsync "$@"
 	fi
